@@ -1,6 +1,12 @@
-* { box-sizing: border-box; }
-[hidden] { display: none !important; }
-:root { color-scheme: light; }
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+:root {
+  color-scheme: light;
+}
 body {
   margin: 0;
   padding: 12px;
@@ -11,196 +17,672 @@ body {
   color: #000;
   font: 11px/1.4 "Times New Roman";
 }
-main { width: min(336px, 100%); }
-button, input, textarea { font: inherit; }
-button { cursor: pointer; }
-button:disabled { opacity: .5; }
-header { padding-bottom: 10px; }
-.brand { color: inherit; text-decoration: none; }
-.signal, .room-bar > div:first-child, #second, .composer-tools, footer { display: none; }
-.at-lobby main { width: 240px; }
-.at-lobby header { display:flex; margin-bottom:18px; }
-#join-form { display: flex; gap: 8px; flex-wrap: wrap; }
-#username { flex: 1; min-width: 0; width: 160px; padding: 6px; }
-#join { padding: 4px 10px; }
-#join-error { width: 100%; margin: 0; font-size: 12px; }
-#join-error:empty, #notice:empty { display: none; }
-.tools { display: flex; gap: 8px; justify-content: flex-end; padding-bottom: 10px; }
-.tools button { padding: 3px 8px; }
-#notice { margin: 4px 0; font-size: 12px; }
-.conversation-head { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; }
-#partner { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#peer-status { color: #666; }
-#conversation { overflow-y: auto; padding: 8px 0; }
-.message { margin-bottom: 16px; }
-.message-label { font-size: 12px; color: #666; overflow-wrap: anywhere; }
-.card { display: flex; flex-wrap: wrap; align-content: flex-start; padding-top: 6px; }
-.card svg { display: block; width: 9px; height: 70px; flex: 0 0 9px; }
-.card .space { width: 18px; height: 70px; }
-.card .newline { flex-basis: 100%; height: 0; }
-#live-draft { opacity: .6; }
-#compose { padding-top: 8px; }
-.composer-row { display: flex; align-items: stretch; gap: 8px; }
-textarea { width: 100%; height: 60px; min-height: 40px; resize: none; padding: 6px; }
-#send { padding: 5px 10px; }
-#my-card { max-height: 48px; overflow-y: auto; padding-top: 8px; }
-#my-card:empty { display: none; }
-#my-card svg { width: 7px; height: 38px; flex-basis: 7px; }
-#my-card .space { width: 14px; height: 38px; }
-body:not(.at-lobby) main { height: min(560px, calc(100dvh - 24px)); display: flex; flex-direction: column; }
-body:not(.at-lobby) #chat, body:not(.at-lobby) .messenger { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-body:not(.at-lobby) #conversation { flex: 1; min-height: 0; }
-body:not(.at-lobby) #compose { flex-shrink: 0; }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
-@media (max-width: 390px) { body { padding: 8px; } main { width: 100%; } }
+main {
+  width: min(336px, 100%);
+}
+button,
+input,
+textarea {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.5;
+}
+header {
+  padding-bottom: 10px;
+}
+.brand {
+  color: inherit;
+  text-decoration: none;
+}
+.signal,
+.room-bar > div:first-child,
+#second,
+.composer-tools,
+footer {
+  display: none;
+}
+.at-lobby main {
+  width: 240px;
+}
+.at-lobby header {
+  display: flex;
+  margin-bottom: 18px;
+}
+#join-form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#username {
+  flex: 1;
+  min-width: 0;
+  width: 160px;
+  padding: 6px;
+}
+#join {
+  padding: 4px 10px;
+}
+#join-error {
+  width: 100%;
+  margin: 0;
+  font-size: 12px;
+}
+#join-error:empty,
+#notice:empty {
+  display: none;
+}
+.tools {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  padding-bottom: 10px;
+}
+.tools button {
+  padding: 3px 8px;
+}
+#notice {
+  margin: 4px 0;
+  font-size: 12px;
+}
+.conversation-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+}
+#partner {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#peer-status {
+  color: #666;
+}
+#conversation {
+  overflow-y: auto;
+  padding: 8px 0;
+}
+.message {
+  margin-bottom: 16px;
+}
+.message-label {
+  font-size: 12px;
+  color: #666;
+  overflow-wrap: anywhere;
+}
+.card {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  padding-top: 6px;
+}
+.card svg {
+  display: block;
+  width: 9px;
+  height: 70px;
+  flex: 0 0 9px;
+}
+.card .space {
+  width: 18px;
+  height: 70px;
+}
+.card .newline {
+  flex-basis: 100%;
+  height: 0;
+}
+#live-draft {
+  opacity: 0.6;
+}
+#compose {
+  padding-top: 8px;
+}
+.composer-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+textarea {
+  width: 100%;
+  height: 60px;
+  min-height: 40px;
+  resize: none;
+  padding: 6px;
+}
+#send {
+  padding: 5px 10px;
+}
+#my-card {
+  max-height: 48px;
+  overflow-y: auto;
+  padding-top: 8px;
+}
+#my-card:empty {
+  display: none;
+}
+#my-card svg {
+  width: 7px;
+  height: 38px;
+  flex-basis: 7px;
+}
+#my-card .space {
+  width: 14px;
+  height: 38px;
+}
+body:not(.at-lobby) main {
+  height: min(560px, calc(100dvh - 24px));
+  display: flex;
+  flex-direction: column;
+}
+body:not(.at-lobby) #chat,
+body:not(.at-lobby) .messenger {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+body:not(.at-lobby) #conversation {
+  flex: 1;
+  min-height: 0;
+}
+body:not(.at-lobby) #compose {
+  flex-shrink: 0;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+@media (max-width: 390px) {
+  body {
+    padding: 8px;
+  }
+  main {
+    width: 100%;
+  }
+}
 
 /* Plain white interface with square, native controls. */
-*, *::before, *::after { border-radius: 0 !important; box-shadow: none !important; }
-main, header, .messenger, .conversation-head, #conversation, #compose { border: 0; background: transparent; }
-button { color: #000; background: #fff; border: 1px solid #999; }
-input, textarea { color: #000; background: #fff; border: 1px solid #999; }
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+main,
+header,
+.messenger,
+.conversation-head,
+#conversation,
+#compose {
+  border: 0;
+  background: transparent;
+}
+button {
+  color: #000;
+  background: #fff;
+  border: 1px solid #999;
+}
+input,
+textarea {
+  color: #000;
+  background: #fff;
+  border: 1px solid #999;
+}
 
 @font-face {
- font-family:PunchCardDecode;
- src:url('/PunchCardTimes-Regular.otf') format('opentype');
- font-weight:normal; font-style:normal; font-display:block;
+  font-family: PunchCardDecode;
+  src: url("/PunchCardTimes-Regular.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
 }
 /* The supplied font is drawn on its original coordinates, with no glyph normalization. */
-.card svg text { font-family:PunchCardDecode; font-size:1000px; }
-html,body {width:100%;height:100%;overflow:hidden;overscroll-behavior:none;}
-body {position:fixed;inset:0;padding:0;min-height:0;font-size:16px;}
-body:not(.at-lobby) main {
- position:absolute;top:var(--viewport-top,0px);left:50%;transform:translateX(-50%);
- width:100%;max-width:640px;height:var(--app-height,100dvh);margin:0;
- padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));
+.card svg text {
+  font-family: PunchCardDecode;
+  font-size: 1000px;
 }
-.at-lobby main {width:min(300px,calc(100% - 32px));}
-input,textarea {font-size:18px;}
-button {min-height:40px;padding:6px 12px;touch-action:manipulation;}
-.tools {align-items:center;padding-bottom:6px;}
-.tools button {min-height:36px;padding:5px 10px;}
-header,.room-bar,.conversation-head {flex-shrink:0;}
-textarea {height:56px;min-height:40px;padding:8px;line-height:1.3;}
-#send {min-width:58px;}
-#conversation {overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}
-@media(max-height:450px){header{display:none}.conversation-head{padding:4px 0}textarea{height:44px}#my-card{max-height:38px;padding-top:4px}#my-card svg,#my-card .space{height:30px}}
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+body {
+  position: fixed;
+  inset: 0;
+  padding: 0;
+  min-height: 0;
+  font-size: 16px;
+}
+body:not(.at-lobby) main {
+  position: absolute;
+  top: var(--viewport-top, 0px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 640px;
+  height: var(--app-height, 100dvh);
+  margin: 0;
+  padding: max(10px, env(safe-area-inset-top))
+    max(14px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom))
+    max(14px, env(safe-area-inset-left));
+}
+.at-lobby main {
+  width: min(300px, calc(100% - 32px));
+}
+input,
+textarea {
+  font-size: 18px;
+}
+button {
+  min-height: 40px;
+  padding: 6px 12px;
+  touch-action: manipulation;
+}
+.tools {
+  align-items: center;
+  padding-bottom: 6px;
+}
+.tools button {
+  min-height: 36px;
+  padding: 5px 10px;
+}
+header,
+.room-bar,
+.conversation-head {
+  flex-shrink: 0;
+}
+textarea {
+  height: 56px;
+  min-height: 40px;
+  padding: 8px;
+  line-height: 1.3;
+}
+#send {
+  min-width: 58px;
+}
+#conversation {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+@media (max-height: 450px) {
+  header {
+    display: none;
+  }
+  .conversation-head {
+    padding: 4px 0;
+  }
+  textarea {
+    height: 44px;
+  }
+  #my-card {
+    max-height: 38px;
+    padding-top: 4px;
+  }
+  #my-card svg,
+  #my-card .space {
+    height: 30px;
+  }
+}
 
 /* Centered two-state title, one second per state. */
-header { display:flex; justify-content:center; padding-bottom:4px; }
-.brand { position:relative; display:block; width:160px; height:64px; text-align:center; }
-.title-layer { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; visibility:hidden; }
+header {
+  display: flex;
+  justify-content: center;
+  padding-bottom: 4px;
+}
+.brand {
+  position: relative;
+  display: block;
+  width: 160px;
+  height: 64px;
+  text-align: center;
+}
+.title-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  visibility: hidden;
+}
 .brand[data-phase="0"] #title-punch,
-.brand[data-phase="1"] #title-decode { visibility:visible; }
-.title-layer svg { display:block; width:12px; height:64px; flex:0 0 12px; }
-.title-layer .title-space { width:16px; flex:0 0 16px; }
-.title-layer svg text { font-family:PunchCardDecode; font-size:1000px; }
-.title-times { font-family:"Times New Roman",Times,serif; font-size:22px; font-weight:400; }
-@media(max-height:450px){header{display:none;}}
+.brand[data-phase="1"] #title-decode {
+  visibility: visible;
+}
+.title-layer svg {
+  display: block;
+  width: 12px;
+  height: 64px;
+  flex: 0 0 12px;
+}
+.title-layer .title-space {
+  width: 16px;
+  flex: 0 0 16px;
+}
+.title-layer svg text {
+  font-family: PunchCardDecode;
+  font-size: 1000px;
+}
+.title-times {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 22px;
+  font-weight: 400;
+}
+@media (max-height: 450px) {
+  header {
+    display: none;
+  }
+}
 
 /* Double glyph sizing, preserving the supplied row positions. */
-.card.decoded svg { width:18px; flex-basis:18px; overflow:visible; }
-.card.decoded .space { width:18px; }
-#my-card.decoded svg { width:14px; flex-basis:14px; }
-#my-card.decoded .space { width:14px; }
-#title-decode svg { width:24px; flex-basis:24px; overflow:visible; }
+.card.decoded svg {
+  width: 18px;
+  flex-basis: 18px;
+  overflow: visible;
+}
+.card.decoded .space {
+  width: 18px;
+}
+#my-card.decoded svg {
+  width: 14px;
+  flex-basis: 14px;
+}
+#my-card.decoded .space {
+  width: 14px;
+}
+#title-decode svg {
+  width: 24px;
+  flex-basis: 24px;
+  overflow: visible;
+}
 
 /* Match punch-symbol sizing and column spacing to Decode. */
-.card svg { width:18px; flex-basis:18px; overflow:visible; }
-.card .space { width:18px; }
-#my-card svg { width:14px; flex-basis:14px; }
-#my-card .space { width:14px; }
-#title-punch svg { width:24px; flex-basis:24px; overflow:visible; }
+.card svg {
+  width: 18px;
+  flex-basis: 18px;
+  overflow: visible;
+}
+.card .space {
+  width: 18px;
+}
+#my-card svg {
+  width: 14px;
+  flex-basis: 14px;
+}
+#my-card .space {
+  width: 14px;
+}
+#title-punch svg {
+  width: 24px;
+  flex-basis: 24px;
+  overflow: visible;
+}
 
 /* The original text determines button size; dots stay inside that box. */
-.dot-hover { position:relative; }
-.button-dots { position:absolute; inset:2px 4px; display:flex; align-items:stretch; justify-content:center; visibility:hidden; overflow:hidden; pointer-events:none; }
-.button-dots svg { display:block; width:0; height:100%; min-width:0; flex:1 1 0; }
-.button-dots .title-space { flex:.5 1 0; min-width:0; }
-@media (hover:hover) and (pointer:fine) {
- .dot-hover:hover .button-label { visibility:hidden; }
- .dot-hover:hover .button-dots { visibility:visible; }
+.dot-hover {
+  position: relative;
 }
-.at-lobby header { display:flex; }
+.button-dots {
+  position: absolute;
+  inset: 2px 4px;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  visibility: hidden;
+  overflow: hidden;
+  pointer-events: none;
+}
+.button-dots svg {
+  display: block;
+  width: 0;
+  height: 100%;
+  min-width: 0;
+  flex: 1 1 0;
+}
+.button-dots .title-space {
+  flex: 0.5 1 0;
+  min-width: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dot-hover:hover .button-label {
+    visibility: hidden;
+  }
+  .dot-hover:hover .button-dots {
+    visibility: visible;
+  }
+}
+.at-lobby header {
+  display: flex;
+}
 
 /* Reserve separate rows for the conversation and composer. */
 body:not(.at-lobby) main {
- display:grid;
- grid-template-rows:auto minmax(0,1fr);
- overflow:hidden;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
 }
 body:not(.at-lobby) #chat {
- display:grid;
- grid-template-rows:auto auto minmax(0,1fr);
- min-height:0;
- overflow:hidden;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  min-height: 0;
+  overflow: hidden;
 }
 body:not(.at-lobby) .messenger {
- display:grid;
- grid-template-rows:auto minmax(0,1fr) auto;
- min-height:0;
- overflow:hidden;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-height: 0;
+  overflow: hidden;
 }
-#conversation { min-height:0; overflow-y:auto; overflow-x:hidden; }
-#compose { min-width:0; background:#fff; }
-.composer-row textarea { flex:1; min-width:0; }
-#my-card { max-height:44px; }
-body.keyboard-open header { display:none; }
-body.keyboard-open main { grid-template-rows:minmax(0,1fr); }
-body.keyboard-open .conversation-head { padding:3px 0; }
-body.keyboard-open .tools { padding-bottom:2px; }
-body.keyboard-open textarea { height:44px; }
-body.keyboard-open #my-card { max-height:32px; padding-top:2px; }
-body.keyboard-open #my-card svg,body.keyboard-open #my-card .space { height:30px; }
-.at-lobby main { display:flex; flex-direction:column; align-items:center; }
-.at-lobby header, .at-lobby #lobby { width:100%; }
-.at-lobby .brand { width:232px; max-width:100%; }
-.at-lobby #join-form { display:grid; grid-template-columns:minmax(0,1fr); justify-items:center; }
-.at-lobby #username { width:100%; }
-.at-lobby #join { margin-top:2px; }
-#chat > .room-bar { grid-row:1; }
-#chat > #notice { grid-row:2; }
-#chat > .messenger { grid-row:3; }
-@media(max-height:450px) {
- body:not(.at-lobby) main { grid-template-rows:minmax(0,1fr); }
+#conversation {
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+#compose {
+  min-width: 0;
+  background: #fff;
+}
+.composer-row textarea {
+  flex: 1;
+  min-width: 0;
+}
+#my-card {
+  max-height: 44px;
+}
+body.keyboard-open header {
+  display: none;
+}
+body.keyboard-open main {
+  grid-template-rows: minmax(0, 1fr);
+}
+body.keyboard-open .conversation-head {
+  padding: 3px 0;
+}
+body.keyboard-open .tools {
+  padding-bottom: 2px;
+}
+body.keyboard-open textarea {
+  height: 44px;
+}
+body.keyboard-open #my-card {
+  max-height: 32px;
+  padding-top: 2px;
+}
+body.keyboard-open #my-card svg,
+body.keyboard-open #my-card .space {
+  height: 30px;
+}
+.at-lobby main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.at-lobby header,
+.at-lobby #lobby {
+  width: 100%;
+}
+.at-lobby .brand {
+  width: 232px;
+  max-width: 100%;
+}
+.at-lobby #join-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+}
+.at-lobby #username {
+  width: 100%;
+}
+.at-lobby #join {
+  margin-top: 2px;
+}
+#chat > .room-bar {
+  grid-row: 1;
+}
+#chat > #notice {
+  grid-row: 2;
+}
+#chat > .messenger {
+  grid-row: 3;
+}
+@media (max-height: 450px) {
+  body:not(.at-lobby) main {
+    grid-template-rows: minmax(0, 1fr);
+  }
 }
 
 /* Keep the same neutral border while typing. */
-input:focus, textarea:focus {
- outline:none;
- border-color:#999;
- box-shadow:none;
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: #999;
+  box-shadow: none;
 }
 
 /* Compact toolbar with a little breathing room below the title. */
-.tools { gap:6px; padding-top:6px; }
-.tools button { min-height:30px; padding:3px 8px; font-size:14px; }
-body.keyboard-open .tools { padding-top:0; }
+.tools {
+  gap: 6px;
+  padding-top: 6px;
+}
+.tools button {
+  min-height: 30px;
+  padding: 3px 8px;
+  font-size: 14px;
+}
+body.keyboard-open .tools {
+  padding-top: 0;
+}
 
 /* Smaller name field and entry button. */
 .at-lobby #username {
- width:240px;
- max-width:100%;
- padding:5px 8px;
- font-size:16px;
+  width: 240px;
+  max-width: 100%;
+  padding: 5px 8px;
+  font-size: 16px;
 }
 .at-lobby #join {
- min-height:30px;
- padding:3px 10px;
- font-size:14px;
+  min-height: 30px;
+  padding: 3px 10px;
+  font-size: 14px;
 }
 
 /* More compact entry controls. */
 .at-lobby #username {
- width:200px;
- padding:3px 6px;
- font-size:16px;
- line-height:1.2;
+  width: 200px;
+  padding: 3px 6px;
+  font-size: 16px;
+  line-height: 1.2;
 }
 .at-lobby #join {
- min-height:26px;
- padding:2px 8px;
- font-size:12px;
+  min-height: 26px;
+  padding: 2px 8px;
+  font-size: 12px;
 }
 
 /* Space between the entry title and name field. */
-.at-lobby header { margin-bottom:30px; }
+.at-lobby header {
+  margin-bottom: 30px;
+}
+
+/* Dotted-border design preview. */
+button,
+input,
+textarea,
+input:focus,
+textarea:focus {
+  border: 1px dotted #888;
+}
+
+/* Slightly rounded controls for this preview. */
+button,
+input,
+textarea {
+  border-radius: 6px !important;
+}
+
+/* Solid text for interface labels; keep title and message glyphs intact. */
+button,
+input,
+textarea,
+#partner,
+#peer-status,
+#notice,
+.message-label,
+#join-error,
+input::placeholder,
+textarea::placeholder {
+  font-family: "Times New Roman", Times, serif;
+}
+input::placeholder,
+textarea::placeholder {
+  opacity: 1;
+}
+/* Interface buttons keep their text on hover too. */
+.dot-hover:hover .button-label {
+  visibility: visible;
+}
+.dot-hover .button-dots {
+  display: none;
+}
+
+/* Dot-filled letterforms across the interface, excluding title and cards. */
+@font-face {
+  font-family: DottedFilled;
+  src: url("/DottedFilled.ttf") format("truetype");
+  font-display: swap;
+}
+button,
+input,
+textarea,
+#partner,
+#peer-status,
+#notice,
+.message-label,
+#join-error,
+input::placeholder,
+textarea::placeholder {
+  font-family: DottedFilled, "Times New Roman", serif;
+}
+
+/* Original interface lettering in gray. */
+button,
+input,
+textarea,
+#partner,
+#peer-status,
+#notice,
+.message-label,
+#join-error,
+input::placeholder,
+textarea::placeholder {
+  font-family: "Times New Roman", Times, serif;
+  color: #777;
+}
