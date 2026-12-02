@@ -170,3 +170,37 @@ input:focus, textarea:focus {
  border-color:#999;
  box-shadow:none;
 }
+
+/* Compact toolbar with a little breathing room below the title. */
+.tools { gap:6px; padding-top:6px; }
+.tools button { min-height:30px; padding:3px 8px; font-size:14px; }
+body.keyboard-open .tools { padding-top:0; }
+
+/* Smaller name field and entry button. */
+.at-lobby #username {
+ width:240px;
+ max-width:100%;
+ padding:5px 8px;
+ font-size:16px;
+}
+.at-lobby #join {
+ min-height:30px;
+ padding:3px 10px;
+ font-size:14px;
+}
+
+/* More compact entry controls. */
+.at-lobby #username {
+ width:200px;
+ padding:3px 6px;
+ font-size:16px;
+ line-height:1.2;
+}
+.at-lobby #join {
+ min-height:26px;
+ padding:2px 8px;
+ font-size:12px;
+}
+
+/* Space between the entry title and name field. */
+.at-lobby header { margin-bottom:30px; }
