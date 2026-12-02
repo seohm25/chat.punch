@@ -1,0 +1,5 @@
+Mobile 4-person demo (temporary):
+https://establishment-packed-terry-dollar.trycloudflare.com/?room=punch-mobile
+
+Local: http://localhost:3211
+The local server and temporary connection must stay running.

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+    <title>chat.punch — mobile</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="preload" href="/PunchCardTimes-Regular.otf" as="font" type="font/otf" crossorigin>
+  </head>
+
+  <body class="at-lobby">
+    <main>
+      <header>
+        <a href="/" class="brand" aria-label="chat punch" data-phase="0">
+          <span id="title-punch" class="title-layer" aria-hidden="true"></span>
+          <span id="title-decode" class="title-layer" aria-hidden="true"></span>
+        </a>
+        <div class="signal">
+          <i id="lamp"></i>
+          <span id="connection" role="status">connecting…</span>
+        </div>
+      </header>
+
+      <section id="lobby">
+        <form id="join-form">
+          <label for="username" class="sr-only">Your name</label>
+          <input
+            id="username"
+            maxlength="24"
+            required
+            autocomplete="nickname" enterkeyhint="go"
+            placeholder="Your name"
+            aria-describedby="join-error"
+          >
+          <button id="join" type="submit">Enter</button>
+          <p id="join-error" role="alert"></p>
+        </form>
+      </section>
+
+      <section id="chat" hidden>
+        <div class="room-bar">
+          <div>
+            <span class="eyebrow">ROOM</span>
+            <strong id="room-name"></strong>
+            <span id="you"></span>
+          </div>
+
+          <div class="tools">
+            <button id="copy">Invite</button>
+            <button id="decode" type="button" aria-pressed="false">Decode</button>
+            <button id="second">New window</button>
+            <button id="sound" aria-pressed="false">Sound on</button>
+          </div>
+        </div>
+
+        <p id="notice" role="status"></p>
+
+        <div class="messenger">
+          <div class="conversation-head">
+            <span id="partner">Conversation</span>
+            <span id="peer-status">Offline</span>
+          </div>
+
+          <div id="conversation" role="log" aria-label="Conversation">
+            <div id="empty"></div>
+            <div id="messages"></div>
+
+            <div id="live-draft" hidden>
+              <div class="message-label">…</div>
+              <div id="their-card" class="card"></div>
+            </div>
+          </div>
+
+          <form id="compose">
+            <div class="composer-tools">
+              <label for="typing">MESSAGE</label>
+              <button type="button" id="clear">CLEAR</button>
+            </div>
+
+            <div class="composer-row">
+              <textarea
+                id="typing"
+                maxlength="1200"
+                spellcheck="false"
+                autocapitalize="off" enterkeyhint="send"
+                placeholder="Type a message…"
+              ></textarea>
+              <button id="send" type="submit">Send</button>
+            </div>
+
+            <div
+              id="my-card"
+              class="card draft-preview"
+              aria-label="Your code preview"
+            ></div>
+          </form>
+        </div>
+
+        <footer>
+          <span id="pitch">Closer squares → lower chirp. Wider squares → higher chirp.</span>
+          <label>
+            VOLUME
+            <input
+              id="volume"
+              type="range"
+              min="0"
+              max="100"
+              value="70"
+              aria-label="Volume"
+            >
+          </label>
+        </footer>
+      </section>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
