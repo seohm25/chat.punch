@@ -4,6 +4,7 @@ const path = require('node:path');
 const {Server} = require('socket.io');
 const {shapes} = require('./public/glyphs.json');
 const root = path.join(__dirname, 'public');
+const MAX_PARTICIPANTS = 30;
 function createDemo() {
  const server = http.createServer((req,res)=>{
   const pathname = new URL(req.url,'http://localhost').pathname;
@@ -26,8 +27,8 @@ function createDemo() {
    if(roomId){ack({ok:false,error:'Already in a room.'});return;}
    if(typeof id!=='string'||!/^[a-zA-Z0-9_-]{4,40}$/.test(id)){ack({ok:false,error:'Use 4–40 letters, numbers, - or _.'});return;}
    const room=rooms.get(id)||new Map();
-   if(room.size>=4){ack({ok:false,error:'This room already has four people. Try a new room.'});return;}
-   slot=['A','B','C','D'].find(id=>!room.has(id));roomId=id;room.set(slot,{socketId:socket.id,name,cards:[]});rooms.set(id,room);socket.join(id);
+   if(room.size>=MAX_PARTICIPANTS){ack({ok:false,error:'This room already has 30 people. Try a new room.'});return;}
+   slot=Array.from({length:MAX_PARTICIPANTS},(_,i)=>'P'+(i+1)).find(id=>!room.has(id));roomId=id;room.set(slot,{socketId:socket.id,name,cards:[]});rooms.set(id,room);socket.join(id);
    ack({ok:true,slot,peers:[...room].map(([slot,p])=>({slot,name:p.name,cards:p.cards})),messages:room.messages||[]});
    io.to(id).emit('presence',{slots:[...room.keys()],peers:[...room].map(([slot,p])=>({slot,name:p.name}))});
   });

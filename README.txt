@@ -7,4 +7,4 @@ No popup. Default display: punch symbols. Decode toggles the supplied PunchCardT
 Font coordinates, case and pitch spacing are retained.
 A running server and tunnel are needed for temporary remote links.
 
-Rooms support up to four simultaneous participants. Live drafts and chirps are shared with all other participants.
+Rooms support up to 30 simultaneous participants. Live drafts and chirps are shared with all other participants.

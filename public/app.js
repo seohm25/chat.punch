@@ -551,7 +551,7 @@
         .map((p) => p.name)
         .join(', ');
       $('partner').textContent = peerName || 'Conversation';
-      $('peer-status').textContent = slots.length + '/4 online';
+      $('peer-status').textContent = slots.length + '/30 online';
       $('notice').textContent = '';
       for (const id of liveDrafts.keys())
         if (!slots.includes(id)) renderLiveDraft({ slot: id, cards: [] });
